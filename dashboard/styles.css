@@ -1,0 +1,60 @@
+:root {
+  --primary: #12355b;
+  --accent: #2563eb;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #cbd5e1;
+  --text: #1e293b;
+  --danger: #b42318;
+  --success: #15803d;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+.topbar { background: var(--primary); color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.kid-top { background: #1e40af; }
+.brand { font-weight: 700; font-size: 16px; }
+.badge { background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+.container { max-width: 1120px; margin: 14px auto; padding: 0 12px 30px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.narrow { max-width: 440px; margin: 30px auto; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.stat .k { font-size: 12px; color: #64748b; }
+.stat .v { font-size: 22px; font-weight: 700; color: var(--primary); }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 13px; }
+label.chk { flex-direction: row; align-items: center; gap: 6px; }
+input, select, textarea { padding: 8px; border: 1px solid var(--border); border-radius: 6px; font: inherit; width: 100%; }
+.btn { border: none; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-warn { background: var(--warn); color: #fff; }
+.btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+.tabs, .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab, .nav-btn { background: #e2e8f0; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.tab.active, .nav-btn.active { background: var(--primary); color: #fff; }
+.alert { padding: 10px; border-radius: 6px; background: #fef3c7; border: 1px solid #f59e0b; margin-bottom: 10px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; }
+th { background: #f8fafc; color: var(--primary); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.code-box { font-family: Consolas, monospace; font-size: 24px; letter-spacing: 3px; text-align: center; padding: 12px; background: #eff6ff; border: 2px dashed var(--accent); border-radius: 8px; margin: 10px 0; }
+.sched-wrap { overflow-x: auto; }
+.sched-row { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }
+.sched-day { width: 32px; font-weight: 700; font-size: 11px; flex-shrink: 0; }
+.sched-cell { width: 14px; height: 18px; border-radius: 2px; border: 1px solid #cbd5e1; cursor: pointer; flex-shrink: 0; }
+.sched-cell.on { background: #22c55e; border-color: #16a34a; }
+.sched-cell.off { background: #ef4444; border-color: #dc2626; }
+.kid-hero { background: linear-gradient(135deg, #eff6ff, #ecfdf5); }
+@media (max-width: 480px) {
+  .container { padding: 0 8px 24px; }
+  .sched-cell { width: 10px; height: 16px; }
+}

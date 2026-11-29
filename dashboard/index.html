@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenGuard Kids – Bảng điều khiển phụ huynh</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">OpenGuard Kids <span class="badge">Đồng hành minh bạch</span></div>
+    <div class="top-actions" id="userBar" hidden>
+      <span id="userLabel"></span>
+      <a class="btn btn-outline btn-sm" href="/child" target="_blank">Xem góc nhìn của trẻ</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth panel -->
+    <section id="authSection" class="card narrow">
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Đăng nhập</button>
+        <button class="tab" data-auth-tab="register">Đăng ký phụ huynh</button>
+      </div>
+      <form id="loginForm" class="stack">
+        <label>Email <input type="email" name="email" required value="parent@demo.local"></label>
+        <label>Mật khẩu <input type="password" name="password" required value="OpenGuard2026!"></label>
+        <label>Mã TOTP (nếu đã bật 2FA) <input type="text" name="totp_code" placeholder="6 chữ số (tùy chọn)"></label>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        <p class="hint">Tài khoản demo: <code>parent@demo.local</code> / <code>OpenGuard2026!</code></p>
+      </form>
+      <form id="registerForm" class="stack" hidden>
+        <label>Họ tên phụ huynh <input type="text" name="display_name" required></label>
+        <label>Tên gia đình <input type="text" name="household_name" value="Gia đình của tôi"></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Mật khẩu (tối thiểu 10 ký tự) <input type="password" name="password" minlength="10" required></label>
+        <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+      </form>
+      <div id="authMsg" class="alert" hidden></div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="appSection" hidden>
+      <div class="toolbar card">
+        <div class="row-wrap">
+          <label>Hồ sơ trẻ:
+            <select id="childSelect"></select>
+          </label>
+          <button class="btn btn-outline btn-sm" id="addChildBtn">+ Thêm trẻ</button>
+          <button class="btn btn-outline btn-sm" id="enrollBtn">+ Ghép thiết bị mới</button>
+        </div>
+        <div class="row-wrap" id="urgentBtns">
+          <button class="btn btn-danger btn-sm" data-cmd="LOCK">Khóa ngay (&lt;5s)</button>
+          <button class="btn btn-success btn-sm" data-cmd="UNLOCK">Mở khóa</button>
+          <button class="btn btn-warn btn-sm" data-cmd="ADD_TIME">+15 phút</button>
+          <button class="btn btn-outline btn-sm" data-cmd="PAUSE">Tạm nghỉ 2 giờ</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" data-panel="reports">Báo cáo &amp; Sổ thời gian</button>
+        <button class="nav-btn" data-panel="policy">Chính sách &amp; Lịch 7×48</button>
+        <button class="nav-btn" data-panel="requests">Yêu cầu &amp; Nhiệm vụ</button>
+        <button class="nav-btn" data-panel="devices">Thiết bị &amp; Kiểm toán</button>
+      </nav>
+
+      <div id="globalNotice" class="alert" hidden></div>
+
+      <!-- Panel: Reports -->
+      <div class="panel" id="panel-reports">
+        <div class="grid-4" id="todayCards"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Thời lượng sử dụng 7 ngày (phút)</h3>
+              <div class="row-wrap">
+                <a id="exportCsv" class="btn btn-outline btn-sm" href="#">Xuất CSV</a>
+                <a id="exportPdf" class="btn btn-outline btn-sm" href="#">Xuất PDF</a>
+              </div>
+            </div>
+            <div id="dailyChart"></div>
+          </div>
+          <div class="card">
+            <h3>Top 10 ứng dụng &amp; Top 10 tên miền</h3>
+            <div class="grid-2" id="topLists"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Sổ cái lịch sử thời gian (Append-only)</h3>
+            <button class="btn btn-danger btn-sm" id="deleteAllBtn">Xóa toàn bộ dữ liệu của con tôi</button>
+          </div>
+          <div class="table-wrap"><table id="ledgerTable"></table></div>
+        </div>
+      </div>
+
+      <!-- Panel: Policy -->
+      <div class="panel" id="panel-policy" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Cấu hình hạn mức &amp; bộ lọc (phiên bản <span id="polVer">-</span>)</h3>
+            <button class="btn btn-primary" id="savePolicyBtn">Lưu &amp; Ký chính sách</button>
+          </div>
+          <div class="grid-3">
+            <label>Hạn mức ngày thường (phút) <input type="number" id="weekdayQuota" min="0" max="1440"></label>
+            <label>Hạn mức cuối tuần (phút) <input type="number" id="weekendQuota" min="0" max="1440"></label>
+            <label>Ngân sách nhóm Trò chơi (phút) <input type="number" id="gamesBudget" min="0" max="1440"></label>
+          </div>
+          <div class="row-wrap" style="margin:8px 0">
+            <label class="chk"><input type="checkbox" id="safeSearchChk"> Cưỡng chế SafeSearch</label>
+            <label class="chk"><input type="checkbox" id="dohGuardChk"> Chặn DNS-over-HTTPS</label>
+          </div>
+          <h4>Chính sách theo 6 nhóm phân loại</h4>
+          <div class="grid-3" id="categoryGrid"></div>
+          <h4>Danh sách tên miền chặn/cho phép riêng (mỗi dòng 1 mục, vd: <code>BLOCK:example.com</code>)</h4>
+          <textarea id="domainRulesInput" rows="4"></textarea>
+          <h4>Danh sách ứng dụng (mỗi dòng 1 mục, vd: <code>BLOCK:game.exe</code>)</h4>
+          <textarea id="appRulesInput" rows="3"></textarea>
+          <h4>Lịch tuần cho phép/khóa (7 ngày × 48 ô 30 phút – chạm để bật/tắt)</h4>
+          <div id="scheduleGrid"></div>
+        </div>
+      </div>
+
+      <!-- Panel: Requests & Tasks -->
+      <div class="panel" id="panel-requests" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Yêu cầu từ trẻ (Xin thêm giờ / Chặn nhầm)</h3>
+            <div id="requestsList" class="stack"></div>
+          </div>
+          <div class="card">
+            <h3>Nhiệm vụ thưởng giờ (CÓ THÌ TỐT)</h3>
+            <form id="taskForm" class="row-wrap" style="margin-bottom:10px">
+              <input type="text" id="taskTitle" placeholder="VD: Đọc sách 20 phút" required>
+              <input type="number" id="taskReward" value="15" min="1" max="180" style="width:80px">
+              <button type="submit" class="btn btn-primary btn-sm">Giao nhiệm vụ</button>
+            </form>
+            <div id="tasksList" class="stack"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Devices & Audit -->
+      <div class="panel" id="panel-devices" hidden>
+        <div class="card">
+          <h3>Thiết bị đã ghép đôi</h3>
+          <div id="devicesList" class="table-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>Nhật ký kiểm toán (Hash-chained)</h3>
+          <div class="table-wrap"><table id="auditTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <dialog id="enrollModal" class="card">
+      <h3>Ghép đôi thiết bị mới (Nghị định 13/2023)</h3>
+      <p>Tôi xác nhận là cha/mẹ hoặc người giám hộ hợp pháp của trẻ và đồng ý cài đặt công cụ hỗ trợ minh bạch này.</p>
+      <div id="enrollCodeBox" class="code-box" hidden></div>
+      <div class="row-wrap">
+        <button class="btn btn-primary" id="genEnrollBtn">Xác nhận &amp; Tạo mã 8 ký tự</button>
+        <button class="btn btn-outline" onclick="document.getElementById('enrollModal').close()">Đóng</button>
+      </div>
+    </dialog>
+  </main>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+"""OpenGuard Kids FastAPI Server."""

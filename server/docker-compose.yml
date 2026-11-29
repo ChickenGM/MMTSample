@@ -1,0 +1,16 @@
+services:
+  ogk-server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    ports:
+      - "8443:8443"
+    volumes:
+      - ogk_data:/data
+    environment:
+      OGK_ENC_KEY: "${OGK_ENC_KEY:-dev-change-in-production}"
+      OGK_JWT_SECRET: "${OGK_JWT_SECRET:-dev-jwt-secret-change-in-production-32b}"
+      OGK_AUTO_SEED: "1"
+
+volumes:
+  ogk_data:

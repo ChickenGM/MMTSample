@@ -1,0 +1,211 @@
+{
+  "dns_eval": {
+    "total_domains": 60,
+    "classification_entries": 240,
+    "expected_block_count": 23,
+    "blocked_count": 23,
+    "block_rate_pct": 100.0,
+    "safe_domains_count": 30,
+    "false_positives": 0,
+    "by_category": {
+      "education": {
+        "total": 20,
+        "blocked": 0,
+        "allowed": 20
+      },
+      "kid_entertainment": {
+        "total": 10,
+        "blocked": 0,
+        "allowed": 10
+      },
+      "social": {
+        "total": 8,
+        "blocked": 8,
+        "allowed": 0
+      },
+      "games": {
+        "total": 7,
+        "blocked": 0,
+        "allowed": 7
+      },
+      "doh_endpoint": {
+        "total": 5,
+        "blocked": 5,
+        "allowed": 0
+      },
+      "age_inappropriate": {
+        "total": 10,
+        "blocked": 10,
+        "allowed": 0
+      }
+    },
+    "sample_logs": [
+      {
+        "domain": "hcmus.edu.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "moet.gov.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "khanacademy.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "vi.wikipedia.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "en.wikipedia.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "scratch.mit.edu",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "code.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "duolingo.com",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "olm.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "violympic.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "ioe.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "tratu.soha.vn",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "dictionary.cambridge.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "oxfordlearnersdictionaries.com",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain": "coursera.org",
+        "category": "education",
+        "expected": "ALLOW",
+        "rcode": "NOERROR"
+      }
+    ]
+  },
+  "m4_dns": {
+    "direct_upstream": {
+      "samples": 40,
+      "p50_ms": 0.537,
+      "p95_ms": 0.717,
+      "mean_ms": 0.547
+    },
+    "proxy_cold_cache": {
+      "samples": 40,
+      "p50_ms": 1.474,
+      "p95_ms": 2.056,
+      "mean_ms": 1.467
+    },
+    "proxy_warm_cache": {
+      "samples": 40,
+      "p50_ms": 0.828,
+      "p95_ms": 1.391,
+      "mean_ms": 0.878
+    },
+    "m1_wire_logs": [
+      {
+        "query": "tiktok.com A",
+        "rcode": "NXDOMAIN",
+        "latency_ms": 0.683
+      },
+      {
+        "query": "cold-0.example.com A",
+        "rcode": "NOERROR",
+        "latency_ms": 1.515
+      },
+      {
+        "query": "warm-cached.example.com A",
+        "rcode": "NOERROR",
+        "latency_ms": 1.965
+      }
+    ]
+  },
+  "m4_cpu_ram": {
+    "samples": 30,
+    "idle": {
+      "cpu_mean_pct": 3.26,
+      "ram_mean_mb": 130.33,
+      "ram_max_mb": 130.34
+    },
+    "peak_scan_hash": {
+      "cpu_mean_pct": 40.16,
+      "ram_mean_mb": 130.37,
+      "ram_max_mb": 130.37
+    }
+  },
+  "m4_policy_ws": {
+    "m4_policy_apply": {
+      "samples": 30,
+      "p50_ms": 76.62,
+      "p95_ms": 109.42,
+      "max_ms": 121.88
+    },
+    "m4_ws_command": {
+      "samples": 30,
+      "p50_ms": 31.75,
+      "p95_ms": 41.08,
+      "max_ms": 59.82
+    },
+    "m5_fault_recovery": {
+      "offline_batch_sync_mean_ms": 18.64,
+      "agent_cache_reload_mean_ms": 4.27,
+      "server_restart_mean_ms": 85.36
+    }
+  },
+  "m6_clock": {
+    "original_local_date": "2026-11-24",
+    "backward_3h_detected": "clock_moved_backward",
+    "backward_3h_delta_sec": -10800,
+    "forward_24h_detected": "clock_moved_forward",
+    "trusted_date_after_tamper": "2026-11-24"
+  }
+}

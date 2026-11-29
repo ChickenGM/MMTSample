@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenGuard Kids Event Schema (C6)",
+  "definitions": {
+    "UsageEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "ts", "device_id", "child_id", "type", "subject", "duration_sec", "policy_id"],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 8 },
+        "ts": { "type": "string", "format": "date-time" },
+        "device_id": { "type": "string" },
+        "child_id": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "app_start", "app_stop", "domain_query",
+            "blocked_app", "blocked_domain",
+            "quota_warning", "locked",
+            "unlock_request", "override_granted"
+          ]
+        },
+        "subject": { "type": "string", "description": "App name or eTLD+1 domain, never full URL or window title" },
+        "duration_sec": { "type": "integer", "minimum": 0, "maximum": 86400 },
+        "policy_id": { "type": "string" }
+      }
+    },
+    "SystemEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sys_event_id", "device_id", "type", "ts", "detail"],
+      "properties": {
+        "sys_event_id": { "type": "string" },
+        "device_id": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["clock_tamper", "agent_stopped", "tray_killed", "uninstall", "policy_rejected", "pause_on", "pause_off", "dns_changed"]
+        },
+        "ts": { "type": "string", "format": "date-time" },
+        "detail": { "type": "object" }
+      }
+    }
+  }
+}

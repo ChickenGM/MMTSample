@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: OpenGuard Kids API
+  version: 1.0.0
+  description: Contract C1 between OGK-Server, OGK-Agent, and Dashboard
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: OK }
+  /api/v1/auth/register:
+    post:
+      summary: Register parent account
+      responses:
+        "201": { description: Created }
+  /api/v1/auth/login:
+    post:
+      summary: Login with Argon2id + optional TOTP
+      responses:
+        "200": { description: Authenticated }
+        "429": { description: Locked after 5 failed attempts }
+  /api/v1/auth/logout:
+    post:
+      summary: Destroy server session
+      responses:
+        "200": { description: Logged out }
+  /api/v1/auth/me:
+    get:
+      summary: Current authenticated user
+      responses:
+        "200": { description: Profile }
+  /api/v1/auth/totp/setup:
+    post:
+      summary: Enable optional TOTP 2FA
+      responses:
+        "200": { description: Provisioning URI }
+  /api/v1/children:
+    get:
+      summary: List children in household
+      responses:
+        "200": { description: List }
+    post:
+      summary: Add child profile
+      responses:
+        "201": { description: Created }
+  /api/v1/devices/enroll-code:
+    post:
+      summary: Create 8-char 10-min enrollment code + record guardian consent
+      responses:
+        "201": { description: Code created }
+  /api/v1/enroll:
+    post:
+      summary: Agent enrollment with 8-char code and device fingerprint
+      responses:
+        "200": { description: Paired }
+        "410": { description: Expired or used }
+  /api/v1/devices:
+    get:
+      summary: List enrolled devices
+      responses:
+        "200": { description: List }
+  /api/v1/devices/{device_id}/revoke:
+    post:
+      summary: Revoke device tokens
+      responses:
+        "200": { description: Revoked }
+  /api/v1/children/{child_id}/policy:
+    get:
+      summary: Get active policy + version history
+      responses:
+        "200": { description: Policy }
+    put:
+      summary: Update policy with If-Match ETag and Ed25519 signing
+      responses:
+        "200": { description: Updated }
+        "409": { description: ETag conflict }
+  /api/v1/agent/heartbeat:
+    post:
+      summary: Agent heartbeat (status, used quota, policy_version, clock)
+      responses:
+        "200": { description: Policy version, pending commands, quota lease }
+  /api/v1/agent/policy:
+    get:
+      summary: Fetch signed policy payload
+      responses:
+        "200": { description: Signed policy }
+  /api/v1/agent/events:batch:
+    post:
+      summary: Idempotent batch upload of usage and system events
+      responses:
+        "200": { description: Accepted counts }
+  /api/v1/agent/token/refresh:
+    post:
+      summary: Rotate refresh token
+      responses:
+        "200": { description: New token pair }
+  /api/v1/agent/consent:
+    post:
+      summary: Record child consent from Tray
+      responses:
+        "200": { description: Recorded }
+  /api/v1/devices/{device_id}/commands:
+    post:
+      summary: Issue urgent command (LOCK, UNLOCK, ADD_TIME, PAUSE, DELETE_DATA)
+      responses:
+        "201": { description: Dispatched }
+  /api/v1/requests:
+    get:
+      summary: List child requests
+      responses:
+        "200": { description: List }
+    post:
+      summary: Create child request (rate-limited)
+      responses:
+        "201": { description: Created }
+  /api/v1/requests/{request_id}/decide:
+    post:
+      summary: Approve or deny child request
+      responses:
+        "200": { description: Decided }
+  /api/v1/tasks:
+    get:
+      summary: List reward tasks
+      responses:
+        "200": { description: List }
+    post:
+      summary: Create reward task
+      responses:
+        "201": { description: Created }
+  /api/v1/tasks/{task_id}/approve:
+    post:
+      summary: Approve reward task and credit time ledger
+      responses:
+        "200": { description: Credited }
+  /api/v1/reports/{child_id}:
+    get:
+      summary: Usage report, top 10 apps/domains, blocks, time ledger
+      responses:
+        "200": { description: Report }
+  /api/v1/reports/{child_id}/export:
+    get:
+      summary: Export weekly report as CSV or PDF
+      responses:
+        "200": { description: File stream }
+  /api/v1/children/{child_id}/data:
+    delete:
+      summary: Delete all child usage data on server and queue DELETE_DATA on agents
+      responses:
+        "200": { description: Deleted }
+  /api/v1/audit:
+    get:
+      summary: Audit log (parent sees full, child-view uses v_audit_child masking IP)
+      responses:
+        "200": { description: Audit entries }
+  /api/v1/child-view/token:
+    post:
+      summary: Issue short-lived child-view token via agent/parent
+      responses:
+        "200": { description: Token }

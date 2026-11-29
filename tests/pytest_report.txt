@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\OneDrive - VNU-HCMUS\Desktop\MMT\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\OneDrive - VNU-HCMUS\Desktop\MMT
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 39 items
+
+tests/integration/test_e2e_scenarios.py::test_it1_enroll_policy_sign_and_dns_enforce PASSED [  2%]
+tests/integration/test_e2e_scenarios.py::test_it2_offline_buffering_and_idempotent_batch_sync PASSED [  5%]
+tests/integration/test_e2e_scenarios.py::test_it3_urgent_command_via_websocket_under_5s PASSED [  7%]
+tests/integration/test_e2e_scenarios.py::test_it4_child_request_approve_credits_ledger PASSED [ 10%]
+tests/integration/test_e2e_scenarios.py::test_it5_delete_all_data_with_offline_agent_tombstone PASSED [ 12%]
+tests/integration/test_e2e_scenarios.py::test_it6_clock_tamper_3h_backward_logged_and_quota_unchanged PASSED [ 15%]
+tests/security/test_security_suite.py::test_csrf_required_on_all_write_endpoints PASSED [ 17%]
+tests/security/test_security_suite.py::test_session_expiry_12h_and_logout_invalidation PASSED [ 20%]
+tests/security/test_security_suite.py::test_admin_cannot_read_child_data_or_reports PASSED [ 23%]
+tests/security/test_security_suite.py::test_lockout_scoped_per_ip_prevents_child_dos_on_parent_phone PASSED [ 25%]
+tests/unit/test_tv1_server.py::test_login_lockout_after_5_failures PASSED [ 28%]
+tests/unit/test_tv1_server.py::test_enrollment_code_single_use_and_race_safe PASSED [ 30%]
+tests/unit/test_tv1_server.py::test_refresh_token_rotation_and_reuse_revokes_family PASSED [ 33%]
+tests/unit/test_tv1_server.py::test_idor_cross_household_blocked PASSED  [ 35%]
+tests/unit/test_tv1_server.py::test_ledger_example_2_4c_and_idempotency_and_reconcile PASSED [ 38%]
+tests/unit/test_tv1_server.py::test_policy_etag_conflict_409 PASSED      [ 41%]
+tests/unit/test_tv1_server.py::test_audit_chain_integrity_and_aes_gcm PASSED [ 43%]
+tests/unit/test_tv1_server.py::test_password_min_length_10_enforced PASSED [ 46%]
+tests/unit/test_tv2_agent.py::test_state_machine_warnings_grace_and_lock PASSED [ 48%]
+tests/unit/test_tv2_agent.py::test_state_machine_schedule_block_and_offline_expiry PASSED [ 51%]
+tests/unit/test_tv2_agent.py::test_active_time_counter_idle_exclusion_and_media PASSED [ 53%]
+tests/unit/test_tv2_agent.py::test_renamed_notepad_detected_by_sha256_and_protected_system PASSED [ 56%]
+tests/unit/test_tv2_agent.py::test_clock_tamper_backward_3h_and_forward_1day PASSED [ 58%]
+tests/unit/test_tv2_agent.py::test_outbox_and_tombstone PASSED           [ 61%]
+tests/unit/test_tv2_agent.py::test_watchdog_locks_after_repeated_tray_kills PASSED [ 64%]
+tests/unit/test_tv2_agent.py::test_legal_uninstaller_offline_scrypt_and_backoff PASSED [ 66%]
+tests/unit/test_tv3_net_crypto.py::test_categories_has_at_least_200_safe_entries PASSED [ 69%]
+tests/unit/test_tv3_net_crypto.py::test_domain_matcher_subdomains_idn_and_etld1 PASSED [ 71%]
+tests/unit/test_tv3_net_crypto.py::test_dns_proxy_cname_cloaking_and_doh_canary PASSED [ 74%]
+tests/unit/test_tv3_net_crypto.py::test_safesearch_google_vn_and_aaaa PASSED [ 76%]
+tests/unit/test_tv3_net_crypto.py::test_locked_mode_allows_only_nt6 PASSED [ 79%]
+tests/unit/test_tv3_net_crypto.py::test_allow_rule_precedence_over_category_block PASSED [ 82%]
+tests/unit/test_tv3_net_crypto.py::test_ed25519_policy_tamper_rejected PASSED [ 84%]
+tests/unit/test_tv3_net_crypto.py::test_tls_spki_pinning_matches_and_rejects_rogue PASSED [ 87%]
+tests/unit/test_tv3_net_crypto.py::test_appendix_60_domains_eval_criteria PASSED [ 89%]
+tests/unit/test_tv4_ui_contracts.py::test_strings_vi_readability_and_version PASSED [ 92%]
+tests/unit/test_tv4_ui_contracts.py::test_schedule_336_round_trip_logic PASSED [ 94%]
+tests/unit/test_tv4_ui_contracts.py::test_dashboard_has_no_external_cdn_and_uses_csrf PASSED [ 97%]
+tests/unit/test_tv4_ui_contracts.py::test_nt5_child_view_report_matches_parent_and_masks_audit_ip PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\OneDrive - VNU-HCMUS\Desktop\MMT\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 39 passed, 1 warning in 15.68s ========================
+

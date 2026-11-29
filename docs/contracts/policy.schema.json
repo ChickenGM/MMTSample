@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenGuard Kids Signed Policy Schema (C3)",
+  "type": "object",
+  "required": ["policy_id", "child_id", "device_id", "epoch", "version", "expires_at", "body", "body_sha256", "signature"],
+  "properties": {
+    "policy_id": { "type": "string" },
+    "child_id": { "type": "string" },
+    "device_id": { "type": "string" },
+    "epoch": { "type": "integer", "minimum": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "body_sha256": { "type": "string" },
+    "signature": { "type": "string", "description": "Base64 Ed25519 over device_id|epoch|version|expires_at|body_sha256" },
+    "body": {
+      "type": "object",
+      "required": ["timezone", "weekday_quota_min", "weekend_quota_min", "schedule_336", "category_actions", "app_rules", "domain_rules", "safesearch_enabled", "nt6_exempt_domains", "updated_by_name"],
+      "properties": {
+        "timezone": { "type": "string" },
+        "weekday_quota_min": { "type": "integer", "minimum": 0, "maximum": 1440 },
+        "weekend_quota_min": { "type": "integer", "minimum": 0, "maximum": 1440 },
+        "schedule_336": { "type": "string", "pattern": "^[01]{336}$" },
+        "category_actions": { "type": "object" },
+        "category_budgets_min": { "type": "object" },
+        "app_rules": { "type": "array" },
+        "domain_rules": { "type": "array" },
+        "safesearch_enabled": { "type": "boolean" },
+        "doh_guard_enabled": { "type": "boolean" },
+        "nt6_exempt_domains": { "type": "array", "items": { "type": "string" } },
+        "offline_grace_days": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "updated_by_name": { "type": "string" }
+      }
+    }
+  }
+}

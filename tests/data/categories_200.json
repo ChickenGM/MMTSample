@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "note": "Bang phan loai >= 220 muc an toan theo 6 nhom (khong dung ten mien nguoi lon that)",
+  "categories": {
+    "education": [
+      "hcmus.edu.vn", "vnuhcm.edu.vn", "hust.edu.vn", "uet.vnu.edu.vn", "fpt.edu.vn",
+      "moet.gov.vn", "chinhphu.vn", "dichvucong.gov.vn", "tongdai111.vn", "molisa.gov.vn",
+      "khanacademy.org", "vi.wikipedia.org", "en.wikipedia.org", "wikipedia.org", "wiktionary.org",
+      "scratch.mit.edu", "code.org", "duolingo.com", "olm.vn", "violympic.vn",
+      "ioe.vn", "hocmai.vn", "vietjack.com", "loigiaihay.com", "vndoc.com",
+      "tratu.soha.vn", "dict.laban.vn", "dictionary.cambridge.org", "cambridge.org", "oxfordlearnersdictionaries.com",
+      "merriam-webster.com", "translate.google.com", "scholar.google.com", "classroom.google.com", "docs.google.com",
+      "drive.google.com", "coursera.org", "edx.org", "ted.com", "ed.ted.com",
+      "nasa.gov", "sciencekids.co.nz", "nationalgeographic.com", "britannica.com", "mathisfun.com",
+      "geogebra.org", "desmos.com", "wolframalpha.com", "brilliant.org", "codecademy.com",
+      "w3schools.com", "python.org", "docs.python.org", "developer.mozilla.org", "stackoverflow.com",
+      "github.com", "replit.com", "typing.com", "typingclub.com", "quizlet.com",
+      "kahoot.it", "quizizz.com", "padlet.com", "canva.com", "vnexpress.net",
+      "tuoitre.vn", "thanhnien.vn", "nhandan.vn", "baoquocte.vn", "thuvienphapluat.vn"
+    ],
+    "kid_entertainment": [
+      "youtubekids.com", "nickjr.com", "pbskids.org", "kids.nationalgeographic.com", "sesamestreet.org",
+      "funbrain.com", "abcmouse.com", "coolmathgames.com", "nxbkimdong.com.vn", "thieunien.vn",
+      "nhidong.org.vn", "thieunhi.vn", "vtv7.vtv.vn", "hoathinh.vn", "pops.vn",
+      "popskids.vn", "disneynow.com", "starfall.com", "abcya.com", "highlightskids.com",
+      "brainpop.com", "jr.brainpop.com", "storylineonline.net", "oxfordowl.co.uk", "tumblebooks.com",
+      "crayola.com", "lego.com", "kids.lego.com", "scholastic.com", "timeforkids.com",
+      "dogonews.com", "wonderopolis.org", "factmonster.com", "kiddle.co", "kidzsearch.com",
+      "toytheater.com", "roomrecess.com", "prodigygame.com", "splashlearn.com", "ixl.com",
+      "mathplayground.com", "sheppardsoftware.com", "switchzoo.com", "gonoodle.com", "artforkidshub.com"
+    ],
+    "social": [
+      "facebook.com", "m.facebook.com", "fb.com", "messenger.com", "instagram.com",
+      "tiktok.com", "vt.tiktok.com", "threads.net", "snapchat.com", "x.com",
+      "twitter.com", "reddit.com", "discord.com", "discordapp.com", "pinterest.com",
+      "tumblr.com", "linkedin.com", "telegram.org", "t.me", "web.telegram.org",
+      "zalo.me", "chat.zalo.me", "viber.com", "whatsapp.com", "web.whatsapp.com",
+      "line.me", "wechat.com", "twitch.tv", "kick.com", "bigo.tv",
+      "likee.video", "kwai.com", "weibo.com", "vk.com", "mastodon.social",
+      "bsky.app", "quora.com", "9gag.com", "imgur.com", "flickr.com"
+    ],
+    "games": [
+      "roblox.com", "web.roblox.com", "minecraft.net", "minecraftforum.net", "store.steampowered.com",
+      "steampowered.com", "steamcommunity.com", "epicgames.com", "fortnite.com", "leagueoflegends.com",
+      "riotgames.com", "playvalorant.com", "poki.com", "y8.com", "friv.com",
+      "crazygames.com", "miniclip.com", "kongregate.com", "armorGames.com", "nitrome.com",
+      "lichess.org", "chess.com", "ea.com", "origin.com", "ubisoft.com",
+      "blizzard.com", "battle.net", "hoyoverse.com", "genshin.hoyoverse.com", "garena.vn",
+      "lienquan.garena.vn", "zingplay.com", "vnggames.com", "itch.io", "newgrounds.com",
+      "krunker.io", "agar.io", "slither.io", "diep.io", "surviv.io"
+    ],
+    "age_inappropriate": [
+      "restricted-sim-01.test", "restricted-sim-02.test", "restricted-sim-03.test", "restricted-sim-04.test", "restricted-sim-05.test",
+      "restricted-sim-06.test", "restricted-sim-07.test", "restricted-sim-08.test", "restricted-sim-09.test", "restricted-sim-10.test",
+      "unsafe-sim-01.example", "unsafe-sim-02.example", "unsafe-sim-03.example", "unsafe-sim-04.example", "unsafe-sim-05.example",
+      "unsafe-sim-06.example", "unsafe-sim-07.example", "unsafe-sim-08.example", "unsafe-sim-09.example", "unsafe-sim-10.example",
+      "gambling-sim-01.test", "gambling-sim-02.test", "gambling-sim-03.test", "gambling-sim-04.test", "gambling-sim-05.test",
+      "violence-sim-01.test", "violence-sim-02.test", "violence-sim-03.test", "violence-sim-04.test", "violence-sim-05.test"
+    ],
+    "unclassified": [
+      "example.com", "example.org", "example.net", "iana.org", "httpbin.org",
+      "neverssl.com", "captive.apple.com", "detectportal.firefox.com", "msftconnecttest.com", "msftncsi.com",
+      "time.windows.com", "pool.ntp.org", "cloudflare.com", "akamai.com", "fastly.net"
+    ]
+  },
+  "doh_endpoints": [
+    "dns.google", "dns.google.com", "8888.google",
+    "cloudflare-dns.com", "1dot1dot1dot1.cloudflare-dns.com", "mozilla.cloudflare-dns.com",
+    "dns.quad9.net", "dns9.quad9.net", "dns.adguard-dns.com", "dns.adguard.com",
+    "doh.opendns.com", "doh.familyshield.opendns.com", "dns.nextdns.io",
+    "doh.cleanbrowsing.org", "use-application-dns.net"
+  ]
+}

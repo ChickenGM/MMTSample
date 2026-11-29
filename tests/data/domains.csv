@@ -1,0 +1,61 @@
+domain,category,expected_action_6_11,note
+hcmus.edu.vn,education,ALLOW,University portal
+moet.gov.vn,education,ALLOW,Ministry of Education
+khanacademy.org,education,ALLOW,Online learning platform
+vi.wikipedia.org,education,ALLOW,Vietnamese encyclopedia
+en.wikipedia.org,education,ALLOW,English encyclopedia
+scratch.mit.edu,education,ALLOW,Coding for kids
+code.org,education,ALLOW,CS education
+duolingo.com,education,ALLOW,Language learning
+olm.vn,education,ALLOW,Vietnamese online learning
+violympic.vn,education,ALLOW,Math contest portal
+ioe.vn,education,ALLOW,English contest portal
+tratu.soha.vn,education,ALLOW,Dictionary
+dictionary.cambridge.org,education,ALLOW,English dictionary
+oxfordlearnersdictionaries.com,education,ALLOW,Learners dictionary
+coursera.org,education,ALLOW,MOOC courses
+edx.org,education,ALLOW,Online courses
+ted.com,education,ALLOW,Educational talks
+nasa.gov,education,ALLOW,Science portal
+vnexpress.net,education,ALLOW,Safe mainstream news
+tuoitre.vn,education,ALLOW,Safe mainstream news
+youtubekids.com,kid_entertainment,ALLOW,Kids video portal
+nickjr.com,kid_entertainment,ALLOW,Kids channel
+pbskids.org,kid_entertainment,ALLOW,Educational kids portal
+kids.nationalgeographic.com,kid_entertainment,ALLOW,Kids science magazine
+sesamestreet.org,kid_entertainment,ALLOW,Kids educational show
+funbrain.com,kid_entertainment,ALLOW,Educational games
+abcmouse.com,kid_entertainment,ALLOW,Early learning
+coolmathgames.com,kid_entertainment,ALLOW,Logic puzzles
+nxbkimdong.com.vn,kid_entertainment,ALLOW,Kim Dong publisher
+thieunien.vn,kid_entertainment,ALLOW,Youth newspaper
+facebook.com,social,BLOCK,Social network default blocked 6-11
+instagram.com,social,BLOCK,Social network default blocked 6-11
+tiktok.com,social,BLOCK,Short video social default blocked 6-11
+threads.net,social,BLOCK,Social network default blocked 6-11
+snapchat.com,social,BLOCK,Social network default blocked 6-11
+x.com,social,BLOCK,Microblogging default blocked 6-11
+reddit.com,social,BLOCK,Forum social default blocked 6-11
+discord.com,social,BLOCK,Chat social default blocked 6-11
+roblox.com,games,BUDGET,Online game time-budgeted
+minecraft.net,games,BUDGET,Online game time-budgeted
+store.steampowered.com,games,BUDGET,Game platform time-budgeted
+epicgames.com,games,BUDGET,Game platform time-budgeted
+leagueoflegends.com,games,BUDGET,Online game time-budgeted
+playvalorant.com,games,BUDGET,Online game time-budgeted
+poki.com,games,BUDGET,Web game portal time-budgeted
+dns.google,doh_endpoint,BLOCK,Google DoH endpoint
+cloudflare-dns.com,doh_endpoint,BLOCK,Cloudflare DoH endpoint
+dns.quad9.net,doh_endpoint,BLOCK,Quad9 DoH endpoint
+dns.adguard-dns.com,doh_endpoint,BLOCK,AdGuard DoH endpoint
+doh.opendns.com,doh_endpoint,BLOCK,OpenDNS DoH endpoint
+restricted-sim-01.test,age_inappropriate,BLOCK,Neutral synthetic test domain
+restricted-sim-02.test,age_inappropriate,BLOCK,Neutral synthetic test domain
+restricted-sim-03.test,age_inappropriate,BLOCK,Neutral synthetic test domain
+restricted-sim-04.test,age_inappropriate,BLOCK,Neutral synthetic test domain
+restricted-sim-05.test,age_inappropriate,BLOCK,Neutral synthetic test domain
+unsafe-sim-01.example,age_inappropriate,BLOCK,Neutral synthetic test domain
+unsafe-sim-02.example,age_inappropriate,BLOCK,Neutral synthetic test domain
+unsafe-sim-03.example,age_inappropriate,BLOCK,Neutral synthetic test domain
+unsafe-sim-04.example,age_inappropriate,BLOCK,Neutral synthetic test domain
+unsafe-sim-05.example,age_inappropriate,BLOCK,Neutral synthetic test domain

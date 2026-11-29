@@ -1,0 +1,30 @@
+{
+  "text_version": "1.0.0",
+  "app_name": "OpenGuard Kids",
+  "startup_title": "OpenGuard Kids đang đồng hành cùng em",
+  "startup_body": "Ứng dụng đang chạy công khai ở góc màn hình để giúp em giữ giờ học và giờ nghỉ hợp lý.",
+  "what_we_record_title": "Ứng dụng này ghi nhận gì về em?",
+  "what_we_record_items": [
+    "Tên các ứng dụng em mở và em dùng trong bao lâu.",
+    "Tên trang web chính (ví dụ: wikipedia.org), KHÔNG lưu đường dẫn chi tiết em xem gì bên trong.",
+    "Thời điểm màn hình khóa hoặc khi có cảnh báo sắp hết giờ.",
+    "TUYỆT ĐỐI KHÔNG đọc tin nhắn, email, bài tập, KHÔNG chụp màn hình và KHÔNG ghi lại phím em gõ."
+  ],
+  "child_consent_title": "Em có đồng ý cùng dùng OpenGuard Kids không?",
+  "child_consent_body": "Ba mẹ đã cài OpenGuard Kids để bảo vệ em khỏi trang web xấu và nhắc em nghỉ ngơi đúng giờ. Em luôn xem được mọi báo cáo giống như ba mẹ và có thể bấm 'Xin thêm giờ' bất cứ lúc nào. Em đồng ý kích hoạt chứ?",
+  "warn_10": "Còn 10 phút nữa là hết giờ dùng máy hôm nay nhé.",
+  "warn_5": "Còn 5 phút nữa thôi, em chuẩn bị lưu bài học đi nhé!",
+  "warn_1": "Chỉ còn 1 phút nữa! Sau đó em có thêm 60 giây để lưu bài.",
+  "grace": "Đã hết giờ! Em có 60 giây để lưu bài trước khi màn hình khóa.",
+  "locked_title": "Đã đến giờ nghỉ ngơi rồi!",
+  "locked_subtitle": "Nếu em đang cần học bài trên cổng trường học hoặc cần trợ giúp khẩn cấp, các lối tắt bên dưới luôn mở.",
+  "blocked_title": "Trang web hoặc ứng dụng này tạm thời bị chặn",
+  "blocked_explain_template": "Lý do: {reason}. Luật này do {actor} đặt ra.",
+  "eye_break_202020": "Nhắc nhỏ 20-20-20: Em đã nhìn màn hình 20 phút rồi, hãy nhìn ra xa khoảng 6 mét trong 20 giây để bảo vệ mắt nhé!",
+  "emergency_lines": [
+    {"label": "Tổng đài Quốc gia Bảo vệ Trẻ em", "number": "111"},
+    {"label": "Công an khẩn cấp", "number": "113"},
+    {"label": "Cứu hỏa", "number": "114"},
+    {"label": "Cấp cứu y tế", "number": "115"}
+  ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenGuard Kids – Hôm nay em đã dùng gì?</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar kid-top">
+    <div class="brand">OpenGuard Kids <span class="badge">Góc minh bạch cho em (NT5)</span></div>
+    <a class="btn btn-outline btn-sm" href="/">Về trang phụ huynh</a>
+  </header>
+
+  <main class="container">
+    <section class="card kid-hero">
+      <h2>Hôm nay em đã dùng máy tính như thế nào?</h2>
+      <p>Em đang xem <b>cùng một bộ số liệu</b> với ba mẹ. Không có dữ liệu bí mật nào bị giấu sau lưng em.</p>
+      <div class="row-wrap" id="kidSelectWrap">
+        <label>Chọn tên em: <select id="kidSelect"></select></label>
+        <span class="badge" id="eyeTip">Mẹo 20-20-20: mỗi 20 phút nhìn xa 20 giây nhé!</span>
+      </div>
+    </section>
+
+    <div class="grid-4" id="kidSummary"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3>Thời gian dùng trong tuần</h3>
+        <div id="kidChart"></div>
+      </section>
+      <section class="card">
+        <h3>Những ứng dụng &amp; trang web em mở nhiều nhất</h3>
+        <div id="kidTop"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>Lịch sử cộng / trừ thời gian của em</h3>
+      <div class="table-wrap"><table id="kidLedger"></table></div>
+    </section>
+
+    <section class="card">
+      <h3>Nhật ký thay đổi luật từ ba mẹ (đã ẩn thông tin riêng tư của người lớn)</h3>
+      <div class="table-wrap"><table id="kidAudit"></table></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/js/child_app.js"></script>
+</body>
+</html>
